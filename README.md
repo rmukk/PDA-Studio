@@ -12,19 +12,28 @@ Explore HPLC chromatograms, inspect UV–Vis spectra, integrate peaks across a b
 
 1. Install [Python 3.11 or 3.12](https://www.python.org/downloads/) if needed. On Windows, include the Python launcher (`py`).
 2. On GitHub choose **Code → Download ZIP**. Extract the entire ZIP to a writable folder on your computer. Keep the launcher, Python files, and Demo folder together.
-3. Use the appropriate row below. First-time setup downloads dependencies into a local environment and launches the app. Leave the terminal window open while working.
+3. Follow the steps for your computer. First-time setup downloads dependencies into a local environment and launches the app. Leave the terminal window open while working.
 
-| Computer | First time | Every time after |
-|---|---|---|
-| Mac | Double-click **Setup_Mac.command**. Type **y** and press Return. | Double-click **Start.command**. |
-| Windows | Double-click **Setup_Windows.bat** and follow the prompts. | Double-click **Start.bat**. |
+### Mac
 
-**Mac says “appropriate access privileges”?** Open Terminal, type `cd ` with a trailing space, drag the extracted folder into Terminal and press Return. Run the following from that folder to restore execute permission on the two launchers and start setup.
+GitHub ZIP downloads can leave both launchers without execute permission. Use Terminal for the first launch of each fresh copy. You do not need to change your Mac’s security settings.
+
+1. Open **Terminal** with Spotlight (Command + Space).
+2. Type `cd` followed by a space, drag the extracted **PDA-Studio-main** folder into Terminal and press Return.
+3. Paste these two lines and press Return.
 
 ```bash
 chmod u+x Setup_Mac.command Start.command
 bash Setup_Mac.command
 ```
+
+4. Type **y** and press Return when asked to install the packages.
+
+**Later launches** — double-click **Start.command** in that same folder, or run `bash Start.command` from Terminal in the folder. Keep the files together.
+
+### Windows
+
+Double-click **Setup_Windows.bat** and follow the prompts. For later launches, double-click **Start.bat**.
 
 **Windows cannot find py?** Install the Python launcher, reopen the folder and run setup again. If using a managed computer, ask your IT administrator about software restrictions.
 
