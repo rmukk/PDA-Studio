@@ -16,20 +16,23 @@ Explore HPLC chromatograms, inspect UV–Vis spectra, integrate peaks across a b
 
 ### Mac
 
-GitHub ZIP downloads can leave both launchers without execute permission. Use Terminal for the first launch of each fresh copy. You do not need to change your Mac’s security settings.
+Open **Terminal** with Command + Space. Type `cd` followed by a space, drag the extracted folder into Terminal and press Return. Use the same folder each time.
 
-1. Open **Terminal** with Spotlight (Command + Space).
-2. Type `cd` followed by a space, drag the extracted **PDA-Studio-main** folder into Terminal and press Return.
-3. Paste these two lines and press Return.
+**First installation** — run the following and enter **y** when prompted. Setup creates a private Python environment, checks startup and opens the app.
 
 ```bash
-chmod u+x Setup_Mac.command Start.command
 bash Setup_Mac.command
 ```
 
-4. Type **y** and press Return when asked to install the packages.
+**Later launches** — from the same folder run
 
-**Later launches** — double-click **Start.command** in that same folder, or run `bash Start.command` from Terminal in the folder. Keep the files together.
+```bash
+bash Start.command
+```
+
+**Already set up?** Keep your existing environment. After replacing the updated files, use the later launch command. You can skip setup unless the environment is missing or incomplete.
+
+**Troubleshooting.** If Finder blocks a downloaded launcher, use the Terminal instructions above after verifying the download source. No changes to macOS security settings are required. The app automatically finds hidden Qt platform plugins on every launch. If setup reports a missing Cocoa library, check that the entire folder is available locally and rerun setup. Keep the project outside cloud-synced folders when possible.
 
 ### Windows
 

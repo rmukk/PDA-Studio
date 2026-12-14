@@ -2,6 +2,32 @@
 
 import sys, os, json, copy, tempfile, traceback
 from pathlib import Path
+from PyQt6.QtCore import QCoreApplication, QDir, QLibraryInfo
+
+
+def mac_platform_plugins():
+    """Expose hidden PyQt platform libraries without modifying installed files."""
+    if sys.platform != "darwin":
+        return None
+    plugins = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath))
+    platforms = plugins / "platforms"
+    visible = set(QDir(str(platforms)).entryList(QDir.Filter.Files))
+    missing = [
+        platforms / name
+        for name in ("libqcocoa.dylib", "libqoffscreen.dylib", "libqminimal.dylib")
+        if name not in visible and (platforms / name).is_file()
+    ]
+    if not missing:
+        return None
+    folder = tempfile.TemporaryDirectory(prefix="pda-qt-")
+    target = Path(folder.name) / "platforms"
+    target.mkdir()
+    for library in missing:
+        (target / library.name).symlink_to(library)
+    QCoreApplication.addLibraryPath(folder.name)
+    return folder
+
+
 from PyQt6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -30,6 +56,9 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 from analysis_core import read_run, integrate, suggest, fit_curve
+
+# Qt scans platform plugins when the application starts. Keep the links alive.
+_qt_plugins = mac_platform_plugins()
 
 TEAL = "#00786c"
 INK = "#173049"
@@ -1386,6 +1415,10 @@ if __name__ == "__main__":
         window.warn(str(value))
 
     sys.excepthook = error
+    if "--check-startup" in sys.argv:
+        print("PDA Studio startup OK:", app.platformName())
+        window.close()
+        sys.exit(0)
     window.show()
     if len(sys.argv) > 1 and Path(sys.argv[1]).is_dir():
         QTimer.singleShot(50, lambda: window.load(Path(sys.argv[1])))
