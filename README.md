@@ -79,6 +79,17 @@ The last window places both endpoints partway up the peak. The higher baseline c
 
 A peak below the height threshold or with zero or negative area gets **Weak / absent**. The threshold also affects the **Multiple peaks** check. Only **OK** results enter the calibration fit or receive concentration estimates. If you tried the examples, restore **2.75–3.25 min** and **0.1 mAU**, then click **Measure** before continuing.
 
+## Understanding Peak Integration
+
+Explore how peak detection, baseline selection, minimum peak
+height (Min mAU), and trapezoidal integration work using
+an interactive demonstration with both symmetric and
+irregular chromatographic peaks.
+
+**[Launch Interactive Peak Explorer](https://rmukk.github.io/PDA-Studio/Peak_explorer.html)**
+
+No installation required. Runs directly in your browser.
+
 ### Optional calibration check
 
 Select each standard by name, enter the value in **Standard (µM)** and press Enter. Use **5** for A, **10** for B and **20** for C. Leave Unknown and Blank empty. Keep **Dilution ×** at **1**. Select **Calibration** in the lower plot and export Excel again. The synthetic unknown should read **12.0 µM** in **Summary**.
