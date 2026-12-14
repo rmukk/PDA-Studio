@@ -1,6 +1,6 @@
 # PDA Studio
 
-Explore HPLC chromatograms, inspect UV–Vis spectra, integrate peaks across a batch, and export results to Excel. PDA Studio reads Waters Empower ASCII `.arw` exports on your computer. Once installed, it works offline and leaves the original files unchanged.
+Explore HPLC chromatograms, inspect UV–Vis spectra, integrate peaks across a batch, and export results to Excel. PDA Studio reads Waters Empower ASCII `.arw` exports on your computer. Once installed, it works offline and leaves the original files unchanged. Note: PDA stands for photodiode array (for measuring light absorbance across multiple wavelengths simultaneously). 
 
 **AI Disclosure Statement: PDA-Studio was vibe coded using OpenAI’s GPT-6.3 Astra, with scientific direction and experimental data provided by Raj Mukkamala. Independent validation is encouraged before use in research.**
 
