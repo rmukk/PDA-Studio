@@ -669,7 +669,7 @@ class Studio(QMainWindow):
             y = r.data[i].astype(float)
             p = self.records.get(self.key, {}).get(self.active)
             ok = p is not None and p["start"] <= r.t[i] <= p["end"]
-            self.correct.setEnabled(ok)
+            self.correct.setEnabled(bool(ok))
             if self.correct.isChecked() and ok:
                 j, k = np.searchsorted(r.t, [p["start"], p["end"]])
                 f = (r.t[i] - r.t[j]) / (r.t[k] - r.t[j])
