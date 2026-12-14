@@ -37,6 +37,14 @@ COLORS = ["#ca6c20", "#7563bb", "#3088c6", "#b34872", "#6b8741"]
 STYLE = """
 QWidget{font-size:13px;color:#19344a;font-family:Arial}
 QMainWindow,QWidget#root{background:#eef3f6}
+QDialog,QMessageBox,QInputDialog{background-color:#ffffff;color:#142d43}
+QDialog QLabel,QMessageBox QLabel,QInputDialog QLabel{background-color:transparent;color:#142d43;font-size:14px}
+QDialog QPushButton{background-color:#ffffff;color:#142d43;border:1px solid #8298a8;min-width:64px;padding:7px 12px}
+QDialog QPushButton:hover{background-color:#e5f3f1}
+QDialog QPushButton:default{background-color:#00695f;color:white;border-color:#00695f}
+QDialog QPushButton:default:hover{background-color:#00574e}
+QComboBox QAbstractItemView,QMenu{background-color:white;color:#142d43;selection-background-color:#d8f1ed;selection-color:#105b56}
+QMenu::item:selected{background-color:#d8f1ed;color:#105b56}
 QFrame#panel{background:white;border-radius:10px}
 QLabel#title{font-size:21px;font-weight:bold;color:#10364b}
 QLabel#section{font-size:14px;font-weight:bold}
@@ -368,7 +376,9 @@ class Studio(QMainWindow):
         return (
             not self.dirty
             or QMessageBox.question(
-                self, "Unsaved changes", "Discard unsaved analysis changes?"
+                self, "Unsaved changes", "Discard unsaved analysis changes?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
             )
             == QMessageBox.StandardButton.Yes
         )
@@ -1367,6 +1377,7 @@ def workbook(path, runs, records, standards, errors, nm, width, cursor):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
+    app.setPalette(app.style().standardPalette())
     app.setStyleSheet(STYLE)
     window = Studio()
 
